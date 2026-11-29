@@ -1,57 +1,164 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ------------------------------------------------------------------
+   Dynaxor design tokens
+   Every colour below is sampled from the two logo files:
+     light logo  -> cream #FBF4E7, ink #10201E, orange #EC6A16, green #0D5035
+     dark logo   -> charcoal #1B1B1D, silver #E8E8E8, red #E8191D
+   ------------------------------------------------------------------ */
+
 @layer base {
+  /* ---------- Light (cream / ink / orange) ---------- */
   :root {
-    --background: 220 25% 5%;
-    --foreground: 0 0% 95%;
+    --background: 39 71% 94.5%;
+    --foreground: 173 33% 9.4%;
 
-    --card: 220 20% 8%;
-    --card-foreground: 0 0% 95%;
+    --card: 40 100% 97.6%;
+    --card-hi: 40 100% 99%;
+    --card-foreground: 173 33% 9.4%;
 
-    --popover: 220 20% 8%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 40 100% 98%;
+    --popover-foreground: 173 33% 9.4%;
 
-    --primary: 0 85% 55%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 24 85% 51%;
+    --primary-foreground: 173 33% 9.4%;
+    --primary-text: 24 90% 37%;           /* orange used for text: passes 4.5:1 on cream */
 
-    --secondary: 220 18% 13%;
-    --secondary-foreground: 0 0% 90%;
+    --secondary: 41 54% 89.8%;
+    --secondary-foreground: 173 33% 9.4%;
 
-    --muted: 220 16% 11%;
-    --muted-foreground: 220 10% 50%;
+    --muted: 40 55% 92%;
+    --muted-foreground: 164 12% 36%;
 
-    --accent: 0 85% 55%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 31 85% 89%;
+    --accent-foreground: 173 33% 9.4%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 15%;
-    --input: 220 15% 15%;
-    --ring: 0 85% 55%;
+    --border: 39 32% 76%;
+    --input: 39 28% 70%;
+    --ring: 24 85% 51%;
 
     --radius: 0.75rem;
 
-    --sidebar-background: 220 25% 6%;
-    --sidebar-foreground: 0 0% 90%;
-    --sidebar-primary: 0 85% 55%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 15% 12%;
-    --sidebar-accent-foreground: 0 0% 90%;
-    --sidebar-border: 220 15% 12%;
-    --sidebar-ring: 0 85% 55%;
+    --inset: 40 50% 90%;                  /* small recessed tiles inside cards */
 
-    --success: 145 65% 42%;
+    --sidebar-background: 40 52% 91%;
+    --sidebar-foreground: 173 33% 9.4%;
+    --sidebar-primary: 24 85% 51%;
+    --sidebar-primary-foreground: 173 33% 9.4%;
+    --sidebar-accent: 36 70% 86%;
+    --sidebar-accent-foreground: 173 33% 9.4%;
+    --sidebar-border: 39 32% 80%;
+    --sidebar-ring: 24 85% 51%;
+
+    --success: 156 72% 18%;
     --success-foreground: 0 0% 100%;
-    --warning: 30 95% 55%;
+    --warning: 38 90% 38%;
     --warning-foreground: 0 0% 100%;
-    --chart-speed: 200 85% 55%;
-    --chart-accel: 0 85% 55%;
+
+    --chart-speed: 190 70% 28%;
+    --chart-accel: 24 85% 51%;
+    --chart-temp: 38 90% 45%;
+
+    --grid-ink: 173 33% 9.4%;
+    --shadow-tint: 30 40% 20%;
+
+    /* Sidebar page buttons only: neon green, toned down for the cream background */
+    --nav: 146 70% 38%;
+    --nav-text: 150 85% 21%;
+
+    /* Raw Tailwind colours the existing pages use (text-green-400, bg-red-500/10 ...)
+       remapped to darker values so they stay readable on cream. Space separated RGB. */
+    --green-400: 18 107 66;   --green-500: 13 80 53;    --green-600: 21 128 61;
+    --yellow-300: 133 77 14;  --yellow-400: 146 88 10;  --yellow-500: 161 98 7;   --yellow-600: 161 98 7;
+    --red-50: 254 242 242;    --red-300: 153 27 27;     --red-400: 185 28 28;
+    --red-500: 220 38 38;     --red-600: 185 28 28;
+    --orange-400: 194 65 12;  --orange-500: 194 65 12;  --orange-600: 154 52 11;
+    --amber-400: 154 80 8;    --amber-500: 217 119 6;
+    --blue-400: 29 78 216;    --blue-500: 37 99 235;    --blue-600: 29 78 216;
+    --cyan-400: 14 116 144;
+    --gray-500: 107 114 128;
+
+    color-scheme: light;
+  }
+
+  /* ---------- Dark (charcoal / silver / red) ---------- */
+  .dark {
+    --background: 240 3.6% 11%;
+    --foreground: 0 0% 91%;
+
+    --card: 240 4% 14.3%;
+    --card-hi: 240 4% 17%;
+    --card-foreground: 0 0% 91%;
+
+    --popover: 240 4% 15.5%;
+    --popover-foreground: 0 0% 91%;
+
+    --primary: 359 82% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-text: 358 88% 61%;
+
+    --secondary: 240 5% 18%;
+    --secondary-foreground: 0 0% 91%;
+
+    --muted: 240 4% 16.5%;
+    --muted-foreground: 220 2% 66%;
+
+    --accent: 240 4% 20%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 4% 23%;
+    --input: 240 4% 25%;
+    --ring: 359 82% 50%;
+
+    --inset: 240 3.6% 11%;
+
+    --sidebar-background: 240 4% 9.5%;
+    --sidebar-foreground: 0 0% 91%;
+    --sidebar-primary: 359 82% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4% 16%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 240 4% 17%;
+    --sidebar-ring: 359 82% 50%;
+
+    --success: 145 55% 50%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 95% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --chart-speed: 200 85% 58%;
+    --chart-accel: 359 82% 55%;
     --chart-temp: 30 95% 55%;
+
+    --grid-ink: 0 0% 100%;
+    --shadow-tint: 0 0% 0%;
+
+    /* Sidebar page buttons only: slightly bright neon pastel (mint) on charcoal */
+    --nav: 152 85% 74%;
+    --nav-text: 152 85% 80%;
+
+    /* Tailwind's own default values, so dark mode looks exactly as before */
+    --green-400: 74 222 128;  --green-500: 34 197 94;   --green-600: 22 163 74;
+    --yellow-300: 253 224 71; --yellow-400: 250 204 21; --yellow-500: 234 179 8;   --yellow-600: 202 138 4;
+    --red-50: 254 242 242;    --red-300: 252 165 165;   --red-400: 248 113 113;
+    --red-500: 239 68 68;     --red-600: 220 38 38;
+    --orange-400: 251 146 60; --orange-500: 249 115 22; --orange-600: 234 88 12;
+    --amber-400: 251 191 36;  --amber-500: 245 158 11;
+    --blue-400: 96 165 250;   --blue-500: 59 130 246;  --blue-600: 37 99 235;
+    --cyan-400: 34 211 238;
+    --gray-500: 107 114 128;
+
+    color-scheme: dark;
   }
 }
 
@@ -60,66 +167,208 @@
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', sans-serif;
+  }
+
+  /* Typography follows Anthropic's pairing: a warm serif for headings, a clean grotesque for the UI.
+     (Anthropic's own typefaces are proprietary, so Newsreader + Hanken Grotesk are the closest free match.) */
+  h1, h2, h3, h4 {
+    font-family: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    letter-spacing: -0.012em;
   }
 
   .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
+  /* `font-display` is used by existing pages; it now maps to the Dynaxor heading face */
   .font-display {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.012em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+
+  /* Thin themed scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  /* Sidebar page buttons (AppLayout). Colours come from --nav / --nav-text above. */
+  .nav-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid hsl(var(--nav) / 0.22);
+    background: hsl(var(--nav) / 0.08);
+    color: hsl(var(--nav-text));
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .nav-btn svg {
+    flex-shrink: 0;
+    color: hsl(var(--nav));
+  }
+  .nav-btn:hover {
+    background: hsl(var(--nav) / 0.16);
+    border-color: hsl(var(--nav) / 0.45);
+  }
+  .nav-btn:focus-visible {
+    outline: 2px solid hsl(var(--nav));
+    outline-offset: 2px;
+  }
+  .nav-btn[aria-current='page'] {
+    background: hsl(var(--nav) / 0.2);
+    border-color: hsl(var(--nav) / 0.6);
+    box-shadow: 0 0 0 1px hsl(var(--nav) / 0.12), 0 0 18px -6px hsl(var(--nav) / 0.6);
+  }
+  .nav-btn[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 22%;
+    bottom: 22%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: hsl(var(--nav));
   }
 }
 
 @layer utilities {
   .glow-red {
-    box-shadow: 0 0 20px hsl(0 85% 55% / 0.2), 0 0 60px hsl(0 85% 55% / 0.08);
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.22),
+      0 10px 30px -14px hsl(var(--primary) / 0.5);
   }
 
   .glow-accent {
-    box-shadow: 0 0 20px hsl(0 85% 55% / 0.15), 0 0 60px hsl(0 85% 55% / 0.05);
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.14),
+      0 10px 30px -16px hsl(var(--primary) / 0.35);
   }
 
   .gradient-card {
-    background: linear-gradient(135deg, hsl(220 20% 10%) 0%, hsl(220 20% 6%) 100%);
+    background: linear-gradient(160deg, hsl(var(--card-hi)) 0%, hsl(var(--card)) 100%);
+    box-shadow: 0 1px 2px hsl(var(--shadow-tint) / 0.06), 0 8px 24px -16px hsl(var(--shadow-tint) / 0.18);
   }
 
   .gradient-hero {
-    background: linear-gradient(135deg, hsl(0 85% 55% / 0.08) 0%, transparent 50%);
+    background: radial-gradient(70% 90% at 15% 0%, hsl(var(--primary) / 0.10) 0%, transparent 70%);
   }
 
   .glass {
-    background: hsl(220 20% 8% / 0.7);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid hsl(220 15% 18% / 0.5);
+    background: hsl(var(--card) / 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid hsl(var(--border) / 0.7);
   }
 
   .glass-strong {
-    background: hsl(220 20% 10% / 0.85);
+    background: hsl(var(--card) / 0.9);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border: 1px solid hsl(0 85% 55% / 0.1);
+    border: 1px solid hsl(var(--primary) / 0.18);
   }
 
   .data-display {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
   }
 
   .border-glow {
-    border: 1px solid hsl(0 85% 55% / 0.2);
-    box-shadow: inset 0 0 30px hsl(0 85% 55% / 0.03);
+    border: 1px solid hsl(var(--primary) / 0.28);
+    box-shadow: inset 0 0 30px hsl(var(--primary) / 0.04);
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, hsl(0, 85%, 60%) 0%, hsl(0, 85%, 45%) 100%);
+    background: linear-gradient(135deg, hsl(var(--primary-text)) 0%, hsl(var(--primary)) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+
+}
+
+/* ------------------------------------------------------------------
+   Everything below is deliberately unlayered so it lands after
+   Tailwind's utilities and can safely override them.
+   ------------------------------------------------------------------ */
+
+/* Orange / red used as TEXT must be darker than the fill colour to stay legible.
+   :where() keeps specificity at 0 so hover:/focus: variants still win. */
+:where(html) .text-primary {
+  color: hsl(var(--primary-text));
+}
+
+/* Legacy inline surfaces.
+   Several pages hard-code  style={{ background: '#111111' }}  etc. Inline styles can only be
+   beaten with !important, so these attribute selectors map the old near-blacks onto tokens
+   and make those cards follow the theme without editing each page. */
+[style*="background: rgb(17, 17, 17)"],
+[style*="background: rgb(13, 13, 13)"] {
+  background: hsl(var(--card)) !important;
+}
+[style*="background: rgb(10, 10, 10)"] {
+  background: hsl(var(--inset)) !important;
+}
+
+/* ------------------------------------------------------------------
+   Light mode only: faint engineering graph paper.
+   - fine lines every 24px, stronger lines every 96px
+   - a tiny orange node at each major crossing
+   - fades out from the top of the viewport so it never competes with content
+   ------------------------------------------------------------------ */
+html:not(.dark) body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at center, hsl(var(--primary) / 0.45) 0 1.5px, transparent 2px),
+    linear-gradient(to right, hsl(var(--grid-ink) / 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--grid-ink) / 0.075) 1px, transparent 1px),
+    linear-gradient(to right, hsl(var(--grid-ink) / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--grid-ink) / 0.04) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  background-position: 48px 48px, 0 0, 0 0, 0 0, 0 0;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+}
+
+@media print {
+  html:not(.dark) body::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
