@@ -5,7 +5,8 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import lumexaLogo from '@/assets/lumexa-logo.webp';
+import Logo from '@/components/Logo';
+import ThemeToggle from '@/components/ThemeToggle';
 
 // Same three tiers/prices as PricingPage.tsx — kept in sync manually since
 // this page and PricingPage.tsx are separate files; if you change pricing,
@@ -26,108 +27,134 @@ const plans = [
 ];
 
 const features = [
-  { icon: Sparkles, title: 'Describe, Don\u2019t Draft', desc: 'Tell it what you need in plain language — Lumexa generates real, parametric CAD geometry from your description.' },
-  { icon: Gauge, title: 'Real Physics, Not Guesses', desc: 'Solid tetrahedral FEM, fatigue, fracture, and thermal analysis run before you ever touch Ansys.' },
-  { icon: Boxes, title: 'Self-Healing Design Loop', desc: 'Failed a check? Lumexa reads the failure and regenerates a corrected design automatically.' },
-  { icon: FileOutput, title: 'Export, Ready to Manufacture', desc: 'STEP for Ansys/SolidWorks, DXF for laser-cutting and CNC shops — not locked into one format.' },
-  { icon: Cpu, title: 'Assembly-Aware', desc: 'Analyze how multiple parts fit and interact, not just one component in isolation.' },
-  { icon: MessageSquare, title: 'Iterate by Conversation', desc: 'Refine your design by talking through changes, the same way you\u2019d brief a colleague.' },
+  { icon: Sparkles, title: 'Describe, don’t draft', desc: 'Tell it what you need in plain language — Dynaxor generates real, parametric CAD geometry from your description.' },
+  { icon: Gauge, title: 'Real physics, not guesses', desc: 'Solid tetrahedral FEM, fatigue, fracture, and thermal analysis run before you ever touch Ansys.' },
+  { icon: Boxes, title: 'Self-healing design loop', desc: 'Failed a check? Dynaxor reads the failure and regenerates a corrected design automatically.' },
+  { icon: FileOutput, title: 'Export, ready to manufacture', desc: 'STEP for Ansys/SolidWorks, DXF for laser-cutting and CNC shops — not locked into one format.' },
+  { icon: Cpu, title: 'Assembly-aware', desc: 'Analyze how multiple parts fit and interact, not just one component in isolation.' },
+  { icon: MessageSquare, title: 'Iterate by conversation', desc: 'Refine your design by talking through changes, the same way you’d brief a colleague.' },
+];
+
+// The brand line, turned into the three stages of the product.
+const stages = [
+  { name: 'Design', text: 'Describe a part in plain language and get parametric CAD geometry back.', accent: false },
+  { name: 'Simulate', text: 'FEM, fatigue and thermal checks run before you export a single file.', accent: false },
+  { name: 'Innovate', text: 'Refine by conversation, check assemblies, and hand off STEP or DXF.', accent: true },
 ];
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen text-foreground overflow-x-hidden">
       {/* Nav */}
-      <nav className="sticky top-0 z-40 backdrop-blur-xl bg-background/70 border-b border-border/30">
-        <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+      <nav className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5">
+          <Link to="/welcome" aria-label="Dynaxor home">
+            <Logo className="h-12" />
+          </Link>
           <div className="flex items-center gap-2">
-            <img src={lumexaLogo} alt="Lumexa" className="w-8 h-8 rounded-lg object-cover" />
-            <span className="font-bold tracking-tight text-lg">Lumexa</span>
-          </div>
-          <div className="flex items-center gap-2">
+            <ThemeToggle />
             <Link to="/auth">
               <Button variant="ghost" size="sm">Sign in</Button>
             </Link>
             <Link to="/auth">
-              <Button size="sm">Get Started</Button>
+              <Button size="sm">Get started</Button>
             </Link>
           </div>
         </div>
       </nav>
 
       {/* Hero */}
-      <section className="relative gradient-hero">
-        <div className="max-w-4xl mx-auto px-4 pt-20 pb-16 text-center">
-          <Badge variant="outline" className="border-primary/50 text-primary mb-6">
-            AI-native engineering, from prompt to part
-          </Badge>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
-            Design it. <span className="text-gradient">Validate it.</span> Build it.
-          </h1>
-          <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Lumexa turns a plain-language description into real CAD geometry, runs
-            structural analysis before you spend a dollar on simulation software,
-            and hands off a manufacturing-ready file when it's done.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link to="/auth">
-              <Button size="lg" className="gap-2 px-8">
-                Start building free <ArrowRight className="w-4 h-4" />
-              </Button>
-            </Link>
-            <a href="#plans">
-              <Button size="lg" variant="outline" className="px-8">See plans</Button>
-            </a>
+      <section className="gradient-hero">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:pt-24">
+          <div>
+            <Badge variant="outline" className="mb-6 border-primary/50 text-primary">
+              AI-native engineering, from prompt to part
+            </Badge>
+            <h1 className="text-4xl font-semibold leading-[1.08] md:text-6xl">
+              Design, simulate and build hardware in one workspace.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+              Dynaxor turns a plain-language description into real CAD geometry, runs structural
+              analysis before you spend a dollar on simulation software, and hands off a
+              manufacturing-ready file when it’s done.
+            </p>
+            <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+              <Link to="/auth">
+                <Button size="lg" className="gap-2 px-8">
+                  Start building free <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+              <a href="#plans">
+                <Button size="lg" variant="outline" className="px-8">See plans</Button>
+              </a>
+            </div>
           </div>
+
+          {/* The tagline as a structure: three stages, the last one in the accent colour (as in the logo) */}
+          <ol className="gradient-card divide-y divide-border/70 overflow-hidden rounded-2xl border border-border">
+            {stages.map((s) => (
+              <li key={s.name} className="flex gap-4 p-6">
+                <span
+                  aria-hidden
+                  className={`mt-1 h-10 w-1 shrink-0 rounded-full ${s.accent ? 'bg-primary' : 'bg-muted-foreground/40'}`}
+                />
+                <div>
+                  <h2 className={`text-xl font-semibold ${s.accent ? 'text-primary' : ''}`}>{s.name}</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       {/* Features */}
-      <section className="max-w-6xl mx-auto px-4 py-16">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold">Everything between an idea and a real part</h2>
-          <p className="text-muted-foreground mt-2">Not a CAD editor. An engineering loop.</p>
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mb-12 max-w-2xl">
+          <h2 className="text-3xl font-semibold">Everything between an idea and a real part</h2>
+          <p className="mt-2 text-muted-foreground">Not a CAD editor. An engineering loop.</p>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
-            <div key={f.title} className="gradient-card rounded-xl border border-border/30 p-6">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                <f.icon className="w-5 h-5 text-primary" />
+            <div key={f.title} className="gradient-card rounded-xl border border-border/70 p-6">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                <f.icon className="h-5 w-5 text-primary" />
               </div>
-              <h3 className="font-semibold mb-1.5">{f.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
+              <h3 className="mb-1.5 font-semibold">{f.title}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Trust strip */}
-      <section className="border-y border-border/30 bg-secondary/20">
-        <div className="max-w-6xl mx-auto px-4 py-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm text-muted-foreground">
-          <div className="flex items-center gap-2"><Shield className="w-4 h-4 text-primary" /> Sandboxed AI code execution</div>
-          <div className="flex items-center gap-2"><Zap className="w-4 h-4 text-primary" /> Real CalculiX FEM solver</div>
-          <div className="flex items-center gap-2"><FileOutput className="w-4 h-4 text-primary" /> STEP + DXF export</div>
+      <section className="border-y border-border/70 bg-secondary/50">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-4 py-8 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2"><Shield className="h-4 w-4 text-primary" /> Sandboxed AI code execution</div>
+          <div className="flex items-center gap-2"><Zap className="h-4 w-4 text-primary" /> Real CalculiX FEM solver</div>
+          <div className="flex items-center gap-2"><FileOutput className="h-4 w-4 text-primary" /> STEP + DXF export</div>
         </div>
       </section>
 
       {/* Plans */}
-      <section id="plans" className="max-w-4xl mx-auto px-4 py-20">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold">Choose your plan</h2>
-          <p className="text-muted-foreground mt-2">Every plan includes a 7-day free trial. Cancel anytime.</p>
+      <section id="plans" className="mx-auto max-w-4xl px-4 py-20">
+        <div className="mb-12 text-center">
+          <h2 className="text-3xl font-semibold">Choose your plan</h2>
+          <p className="mt-2 text-muted-foreground">Every plan includes a 7-day free trial. Cancel anytime.</p>
         </div>
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid gap-4 md:grid-cols-3">
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className={`rounded-xl border p-6 flex flex-col ${plan.name === 'Pro' ? 'border-primary/50 ring-1 ring-primary/20' : 'border-border/30'}`}
-              style={{ background: '#111111' }}
+              className={`flex flex-col rounded-xl border bg-card p-6 ${
+                plan.name === 'Pro' ? 'border-primary/60 ring-1 ring-primary/25 glow-accent' : 'border-border/70'
+              }`}
             >
               <div className="mb-4">
-                <div className="flex items-center gap-2 mb-1">
-                  <h3 className="text-xl font-bold">{plan.name}</h3>
+                <div className="mb-1 flex items-center gap-2">
+                  <h3 className="text-xl font-semibold">{plan.name}</h3>
                   {plan.badge && (
-                    <Badge variant="outline" className="border-primary/50 text-primary text-xs">
+                    <Badge variant="outline" className="border-primary/50 text-xs text-primary">
                       {plan.badge}
                     </Badge>
                   )}
@@ -137,17 +164,17 @@ export default function LandingPage() {
                   <span className="text-sm text-muted-foreground">/month</span>
                 </div>
               </div>
-              <ul className="space-y-2 flex-1 mb-6">
+              <ul className="mb-6 flex-1 space-y-2">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm">
-                    <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     <span>{f}</span>
                   </li>
                 ))}
               </ul>
               <Link to="/auth">
                 <Button variant={plan.name === 'Pro' ? 'default' : 'outline'} className="w-full">
-                  Get Started
+                  Get started
                 </Button>
               </Link>
             </div>
@@ -156,20 +183,20 @@ export default function LandingPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="gradient-hero border-t border-border/30">
-        <div className="max-w-2xl mx-auto px-4 py-20 text-center">
-          <h2 className="text-3xl font-bold mb-4">Go from prompt to Ansys-ready part.</h2>
-          <p className="text-muted-foreground mb-8">No CAD background required to start.</p>
+      <section className="gradient-hero border-t border-border/70">
+        <div className="mx-auto max-w-2xl px-4 py-20 text-center">
+          <h2 className="mb-4 text-3xl font-semibold">Go from prompt to Ansys-ready part.</h2>
+          <p className="mb-8 text-muted-foreground">No CAD background required to start.</p>
           <Link to="/auth">
             <Button size="lg" className="gap-2 px-8">
-              Create your account <ArrowRight className="w-4 h-4" />
+              Create your account <ArrowRight className="h-4 w-4" />
             </Button>
           </Link>
         </div>
       </section>
 
-      <footer className="border-t border-border/30 py-8 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Lumexa. All rights reserved.
+      <footer className="border-t border-border/70 py-8 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} Dynaxor. All rights reserved.
       </footer>
     </div>
   );

@@ -7,7 +7,8 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, ChevronRight, ChevronLeft, User, GraduationCap, Wrench } from 'lucide-react';
-import lumexaLogo from '@/assets/lumexa-logo.webp';
+import Logo from '@/components/Logo';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const occupations = [
   'Student', 'Teacher / Educator', 'Hobbyist / Maker',
@@ -90,10 +91,11 @@ export default function OnboardingPage() {
   const StepIcon = stepIcons[step - 1];
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-lg border-border/50 bg-card/80 backdrop-blur-xl">
-        <CardHeader className="items-center text-center space-y-3">
-          <img src={lumexaLogo} alt="Lumexa" className="w-16 h-16 rounded-2xl object-cover" />
+    <div className="relative min-h-screen flex items-center justify-center p-4">
+      <ThemeToggle className="absolute right-4 top-4" />
+      <Card className="w-full max-w-lg border-border bg-card shadow-lg">
+        <CardHeader className="items-center text-center space-y-4">
+          <Logo className="h-20" />
           <div>
             <CardTitle className="text-2xl flex items-center justify-center gap-2">
               <StepIcon className="w-5 h-5 text-primary" />
@@ -189,7 +191,7 @@ export default function OnboardingPage() {
               </div>
               {form.cad_software === "I don't know yet" && (
                 <p className="text-xs text-muted-foreground bg-primary/5 border border-primary/20 rounded-lg p-3">
-                  No worries! Lumexa will recommend the best CAD software based on your project requirements.
+                  No worries! Dynaxor will recommend the best CAD software based on your project requirements.
                 </p>
               )}
             </>
