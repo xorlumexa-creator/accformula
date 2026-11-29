@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF4E7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1B1B1D" />
+
+    <title>Dynaxor — Design. Simulate. Innovate.</title>
+    <meta name="description" content="Dynaxor: AI-powered hardware development platform. Design, simulate and innovate — from idea to working prototype.">
+    <meta property="og:title" content="Dynaxor — Design. Simulate. Innovate.">
+    <meta name="twitter:title" content="Dynaxor — Design. Simulate. Innovate.">
+    <meta property="og:description" content="Dynaxor: AI-powered hardware development platform. Design, simulate and innovate — from idea to working prototype.">
+    <meta name="twitter:description" content="Dynaxor: AI-powered hardware development platform. Design, simulate and innovate — from idea to working prototype.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Apply the saved theme before first paint so there is no light/dark flash.
+         Must use the same storage key as <ThemeProvider storageKey="dynaxor-theme"> in src/App.tsx. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var saved = localStorage.getItem('dynaxor-theme') || 'light';
+          var dark = saved === 'dark' ||
+            (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          root.classList.toggle('dark', dark);
+          root.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {
+          /* storage blocked: stay on the default light theme */
+        }
+      })();
+    </script>
+
+    <!-- Google AdSense - replace ca-pub-XXXXXXXXXXXXXXXX with your real Publisher ID once approved -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+      crossorigin="anonymous"></script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
