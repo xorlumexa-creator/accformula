@@ -55,7 +55,7 @@ export default function PricingPage() {
     <div className="space-y-8 animate-slide-up max-w-4xl mx-auto">
       <div className="text-center">
         <h1 className="text-3xl font-bold">Choose Your Plan</h1>
-        <p className="text-muted-foreground mt-2">Scale your hardware development with Lumexa</p>
+        <p className="text-muted-foreground mt-2">Scale your hardware development with Dynaxor</p>
       </div>
 
       <div className="grid md:grid-cols-3 gap-4">

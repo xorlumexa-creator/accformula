@@ -307,7 +307,7 @@ export default function ProjectPlanPage() {
         </div>
         <div>
           <h1 className="text-2xl font-bold">Project Plan</h1>
-          <p className="text-sm text-muted-foreground">Chat with Lumexa to design your project</p>
+          <p className="text-sm text-muted-foreground">Chat with Dynaxor to design your project</p>
         </div>
       </div>
 

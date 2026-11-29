@@ -148,9 +148,9 @@ export default function DashboardPage() {
             <Sparkles className="w-10 h-10 text-primary animate-pulse" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold mb-2">Welcome to Lumexa!</h2>
+            <h2 className="text-2xl font-bold mb-2">Welcome to Dynaxor!</h2>
             <p className="text-muted-foreground max-w-md">
-              Start by creating your first project. Lumexa will generate a personalized build plan.
+              Start by creating your first project. Dynaxor will generate a personalized build plan.
             </p>
           </div>
           <Button size="lg" onClick={() => navigate('/project-plan')} className="gap-2">
