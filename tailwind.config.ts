@@ -1,5 +1,9 @@
 import type { Config } from "tailwindcss";
 
+// Lets existing classes such as `text-green-400` or `bg-red-500/10` follow the theme.
+// The RGB triplets live in src/index.css (:root = light values, .dark = Tailwind defaults).
+const rgb = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
   darkMode: ["class"],
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
@@ -13,7 +17,22 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["Hanken Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["Newsreader", "Iowan Old Style", "Palatino Linotype", "Georgia", "serif"],
+        display: ["Newsreader", "Iowan Old Style", "Palatino Linotype", "Georgia", "serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
       colors: {
+        green: { 400: rgb("green-400"), 500: rgb("green-500"), 600: rgb("green-600") },
+        yellow: { 300: rgb("yellow-300"), 400: rgb("yellow-400"), 500: rgb("yellow-500"), 600: rgb("yellow-600") },
+        red: { 50: rgb("red-50"), 300: rgb("red-300"), 400: rgb("red-400"), 500: rgb("red-500"), 600: rgb("red-600") },
+        orange: { 400: rgb("orange-400"), 500: rgb("orange-500"), 600: rgb("orange-600") },
+        amber: { 400: rgb("amber-400"), 500: rgb("amber-500") },
+        blue: { 400: rgb("blue-400"), 500: rgb("blue-500"), 600: rgb("blue-600") },
+        cyan: { 400: rgb("cyan-400") },
+        gray: { 500: rgb("gray-500") },
+        inset: "hsl(var(--inset))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -22,6 +41,7 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          text: "hsl(var(--primary-text))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
