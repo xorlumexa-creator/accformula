@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useMemo, useState } from 'react';
-import AdSenseBanner from '@/components/AdSenseBanner';
 import { useAuth } from '@/hooks/useAuth';
+import { useProjects } from '@/hooks/useProjects';
 import { supabase } from '@/integrations/supabase/client';
 import { Link, useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
@@ -184,6 +184,7 @@ function electronicsForPrompt(electronics: Electronic[]) {
 
 export default function PartsPage() {
   const { user } = useAuth();
+  const { activeProjectId } = useProjects();   // every project page works on the project that is open
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'body' | 'electronics'>('body');
   const [macroParts, setMacroParts] = useState<MacroPart[]>([]);
@@ -218,9 +219,9 @@ export default function PartsPage() {
   const loadData = async () => {
     if (!user) return;
     const { data: projects } = await supabase.from('projects')
-      .select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1);
+      .select('*').eq('user_id', user.id).eq('id', activeProjectId ?? '').limit(1);
 
-    if (!projects?.[0]) { navigate('/project-plan'); return; }
+    if (!projects?.[0]) { navigate('/'); return; }
     setProject(projects[0]);
 
     // Only the (small) macro assembly list loads up front — individual parts are fetched
@@ -751,7 +752,6 @@ export default function PartsPage() {
           <p className="text-xs text-muted-foreground/60 mt-2">Body Parts total updates as you open each assembly below.</p>
         )}
       </div>
-      <AdSenseBanner />
 
       <GenerateStlDialog
         open={!!stlDialogPart}

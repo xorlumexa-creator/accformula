@@ -11,10 +11,10 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { callDesignGenerator } from '@/lib/designGenerator';
+import { functionHeaders } from '@/lib/functionAuth';
 import { cn } from '@/lib/utils';
 
 const DESIGN_GENERATOR_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/design-generator`;
-const AUTH_HEADER = `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`;
 
 const MAX_FILE_MB = 20;
 const MAX_TEXT_CHARS = 12000;
@@ -47,7 +47,7 @@ const prettySize = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n
 async function streamInterview(chatMessages: { role: string; content: string }[], onChunk: (delta: string) => void): Promise<string> {
   const resp = await fetch(DESIGN_GENERATOR_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: AUTH_HEADER },
+    headers: await functionHeaders(),
     body: JSON.stringify({ messages: chatMessages, mode: 'interview' }),
   });
   if (!resp.ok) {

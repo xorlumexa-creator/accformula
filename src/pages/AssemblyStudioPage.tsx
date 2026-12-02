@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { AlertTriangle, Box, CheckCircle2, Cog, Download, Eye, Layers, Loader2, Scale, ScanEye, Wind, Wrench, XCircle } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { useProjects } from '@/hooks/useProjects';
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
 import { Button } from '@/components/ui/button';
@@ -67,6 +68,7 @@ const hardwareWords = (h: Hardware[]) => {
 
 export default function AssemblyStudioPage() {
   const { user } = useAuth();
+  const { activeProjectId } = useProjects();   // every project page works on the project that is open
   const navigate = useNavigate();
   const [projectId, setProjectId] = useState('');
   const [macros, setMacros] = useState<MacroRow[]>([]);
@@ -125,8 +127,8 @@ export default function AssemblyStudioPage() {
     if (!user) return;
     (async () => {
       const { data: projects } = await supabase.from('projects').select('*').eq('user_id', user.id)
-        .order('created_at', { ascending: false }).limit(1);
-      if (!projects?.[0]) { navigate('/project-plan'); return; }
+        .eq('id', activeProjectId ?? '').limit(1);
+      if (!projects?.[0]) { navigate('/'); return; }
       const pid = projects[0].id;
       setProjectId(pid);
       const pr = projects[0] as unknown as Record<string, unknown>;

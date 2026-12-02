@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
+import { functionHeaders } from '@/lib/functionAuth';
 import { useTelemetry } from '@/context/TelemetryContext';
 import { useAuth } from '@/hooks/useAuth';
+import { useProjects } from '@/hooks/useProjects';
 import { useTelemetryAttempts, useDesignAnalyses } from '@/hooks/useLocalStorage';
 import { supabase } from '@/integrations/supabase/client';
 import { Send, Bot, User, Sparkles, Loader2, History, Trash2, X } from 'lucide-react';
@@ -21,6 +23,7 @@ const suggestions = [
 export default function ChatPage() {
   const { stats } = useTelemetry();
   const { user } = useAuth();
+  const { activeProjectId } = useProjects();   // every project page works on the project that is open
   const { attempts, getAttempt } = useTelemetryAttempts();
   const { analyses, getAnalysisByPartName } = useDesignAnalyses();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -36,7 +39,7 @@ export default function ChatPage() {
   useEffect(() => {
     if (!user) return;
     supabase.from('projects').select('*').eq('user_id', user.id)
-      .order('created_at', { ascending: false }).limit(1)
+      .eq('id', activeProjectId ?? '').limit(1)
       .then(({ data }) => {
         if (data?.[0]) {
           const p = data[0];
@@ -182,10 +185,7 @@ export default function ChatPage() {
 
       const resp = await fetch(CHAT_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-        },
+        headers: await functionHeaders(),
         body: JSON.stringify({
           messages: enrichedMessages,
           telemetryStats: telemetryData,

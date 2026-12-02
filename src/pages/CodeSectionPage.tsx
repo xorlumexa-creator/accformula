@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { functionHeaders } from '@/lib/functionAuth';
 import { useAuth } from '@/hooks/useAuth';
+import { useProjects } from '@/hooks/useProjects';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -31,6 +33,7 @@ interface HardwareOption {
 
 export default function CodeSectionPage() {
   const { user } = useAuth();
+  const { activeProjectId } = useProjects();   // every project page works on the project that is open
   const [project, setProject] = useState<any>(null);
   const [electronics, setElectronics] = useState<any[]>([]);
   const [profile, setProfile] = useState<any>(null);
@@ -52,7 +55,7 @@ export default function CodeSectionPage() {
 
   const loadData = async () => {
     if (!user) return;
-    const { data: proj } = await supabase.from('projects').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1);
+    const { data: proj } = await supabase.from('projects').select('*').eq('user_id', user.id).eq('id', activeProjectId ?? '').limit(1);
     if (proj?.[0]) {
       setProject(proj[0]);
       const { data: elec } = await supabase.from('project_electronics').select('*').eq('project_id', proj[0].id);
@@ -83,7 +86,7 @@ Return ONLY the JSON array, no markdown fences.`;
 
       const resp = await fetch(CHAT_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+        headers: await functionHeaders(),
         body: JSON.stringify({
           messages: [{ role: 'user', content: 'Generate code roadmap modules' }],
           systemOverride: systemPrompt,
@@ -198,7 +201,7 @@ Keep language at ${profile?.experience_level || 'beginner'} level.`;
 
       const resp = await fetch(CHAT_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+        headers: await functionHeaders(),
         body: JSON.stringify({
           messages: [{ role: 'user', content: `Generate step-by-step code guide for: ${mod.title}` }],
           systemOverride: systemPrompt,

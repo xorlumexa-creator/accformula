@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect, useMemo, Suspense } from 'react';
+import { functionHeaders } from '@/lib/functionAuth';
 import { useDesignAnalyses } from '@/hooks/useLocalStorage';
 import { Canvas, useThree, useFrame } from '@react-three/fiber';
 import { OrbitControls, Html } from '@react-three/drei';
@@ -8,6 +9,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as THREE from 'three';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { useProjects } from '@/hooks/useProjects';
 import { Badge } from '@/components/ui/badge';
 import ReactMarkdown from 'react-markdown';
 import {
@@ -222,6 +224,7 @@ function AssemblyModel({ url, fileType, viewMode, geometry, onBoundsReady }: {
 /* ─── Main Page ─── */
 export default function AssemblyBuilderPage() {
   const { user } = useAuth();
+  const { activeProjectId } = useProjects();   // every project page works on the project that is open
   const { analyses: savedDesigns } = useDesignAnalyses();
   const [file, setFile] = useState<File | null>(null);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
@@ -248,7 +251,7 @@ export default function AssemblyBuilderPage() {
   useEffect(() => {
     if (!user) return;
     supabase.from('projects').select('*').eq('user_id', user.id)
-      .order('created_at', { ascending: false }).limit(1)
+      .eq('id', activeProjectId ?? '').limit(1)
       .then(({ data }) => {
         if (data?.[0]) {
           const p = data[0];
@@ -415,10 +418,7 @@ Annotation rules:
     try {
       const resp = await fetch(CHAT_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-        },
+        headers: await functionHeaders(),
         body: JSON.stringify({
           messages: [{ role: 'user', content: prompt }],
           projectContext,

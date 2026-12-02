@@ -6,7 +6,6 @@ import { useProjects } from '@/hooks/useProjects';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import Logo from '@/components/Logo';
-import AdSenseBanner from '@/components/AdSenseBanner';
 
 export const PHASES = ['Planning', 'Design', 'Analysis', 'Code', 'Assembly', 'Testing'];
 
@@ -144,7 +143,6 @@ export default function HomePage() {
         </div>
       )}
 
-      <AdSenseBanner />
     </div>
   );
 }

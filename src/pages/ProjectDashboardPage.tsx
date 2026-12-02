@@ -8,7 +8,6 @@ import { useProjects } from '@/hooks/useProjects';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import LoadingScreen from '@/components/LoadingScreen';
-import AdSenseBanner from '@/components/AdSenseBanner';
 import { PHASES } from '@/pages/HomePage';
 
 interface Task { id: string; task_number: number; title: string; estimated_hours: number | null; status: string | null; phase: number | null }
@@ -170,7 +169,6 @@ export default function ProjectDashboardPage() {
         ))}
       </section>
 
-      <AdSenseBanner />
     </div>
   );
 }

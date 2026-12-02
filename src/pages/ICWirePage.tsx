@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
+import { functionHeaders } from '@/lib/functionAuth';
 import { useAuth } from '@/hooks/useAuth';
+import { useProjects } from '@/hooks/useProjects';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -19,6 +21,15 @@ const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
 // Runs GPT-OSS-120B via Groq (AI_PROVIDER=groq in that service's env),
 // matching the rest of the stack's model choice.
 const ELECTRONICS_BACKEND_URL = import.meta.env.VITE_ELECTRONICS_BACKEND_URL as string | undefined;
+
+/**
+ * The backend answers with a path like "/viewer/abc". Only accept a plain path: "@evil.com/x", "//evil.com" or
+ * "https://evil.com" would otherwise turn the link/iframe into a different site.
+ */
+function safeViewerUrl(path?: string): string | null {
+  if (!ELECTRONICS_BACKEND_URL || !path || !/^\/(?!\/)[\w\-./%?=&]*$/.test(path)) return null;
+  return `${ELECTRONICS_BACKEND_URL.replace(/\/+$/, '')}${path}`;
+}
 
 // Keep in sync with component_library.py's NETLIST_TEMPLATES in the
 // lumexa-electronics repo — these are the only device_type values with a
@@ -80,6 +91,7 @@ const views = ['Top View', 'Bottom View', 'Front View', 'Back View', 'Left View'
 
 export default function ICWirePage() {
   const { user } = useAuth();
+  const { activeProjectId } = useProjects();   // every project page works on the project that is open
   const [images, setImages] = useState<(string | null)[]>(Array(6).fill(null));
   const [analyzing, setAnalyzing] = useState(false);
   const [result, setResult] = useState('');
@@ -147,7 +159,7 @@ export default function ICWirePage() {
 
   const loadProjectData = async () => {
     if (!user) return;
-    const { data: proj } = await supabase.from('projects').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1);
+    const { data: proj } = await supabase.from('projects').select('*').eq('user_id', user.id).eq('id', activeProjectId ?? '').limit(1);
     if (proj?.[0]) {
       setProject(proj[0]);
       const { data: elec } = await supabase.from('project_electronics').select('*').eq('project_id', proj[0].id);
@@ -205,7 +217,7 @@ Format with markdown headers and bullet points.`;
 
       const resp = await fetch(CHAT_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+        headers: await functionHeaders(),
         body: JSON.stringify({
           messages: [{ role: 'user', content: `Analyze my assembly views and generate IC integration guide. I have ${uploadedCount} views uploaded: ${uploadedViews.join(', ')}.` }],
           systemOverride: systemPrompt,
@@ -360,17 +372,19 @@ Format with markdown headers and bullet points.`;
               </div>
             )}
 
-            {mvpResult.viewer_url ? (
+            {safeViewerUrl(mvpResult.viewer_url) ? (
               <div className="rounded-xl border border-border/30 overflow-hidden">
                 <div className="px-4 py-2 border-b border-border/30 flex items-center justify-between">
                   <span className="text-sm font-semibold">X-Ray 3D Viewer</span>
-                  <a href={`${ELECTRONICS_BACKEND_URL}${mvpResult.viewer_url}`} target="_blank" rel="noreferrer"
+                  <a href={safeViewerUrl(mvpResult.viewer_url)!} target="_blank" rel="noopener noreferrer"
                     className="text-xs text-primary hover:underline flex items-center gap-1">
                     Open in new tab <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
                 <iframe
-                  src={`${ELECTRONICS_BACKEND_URL}${mvpResult.viewer_url}`}
+                  src={safeViewerUrl(mvpResult.viewer_url)!}
+                  sandbox="allow-scripts allow-same-origin allow-popups"
+                  referrerPolicy="no-referrer"
                   className="w-full h-[480px] border-0"
                   title="IC & wiring X-ray viewer"
                 />

@@ -48,7 +48,7 @@ export default function LandingPage() {
       {/* Nav */}
       <nav className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5">
-          <Link to="/welcome" aria-label="Dynaxor home">
+          <Link to="/" aria-label="Dynaxor home">
             <Logo className="h-12" />
           </Link>
           <div className="flex items-center gap-2">
@@ -56,7 +56,7 @@ export default function LandingPage() {
             <Link to="/auth">
               <Button variant="ghost" size="sm">Sign in</Button>
             </Link>
-            <Link to="/auth">
+            <Link to="/auth?mode=signup">
               <Button size="sm">Get started</Button>
             </Link>
           </div>
@@ -66,7 +66,7 @@ export default function LandingPage() {
       {/* Hero */}
       <section className="gradient-hero">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:pt-24">
-          <div>
+          <div className="reveal">
             <Badge variant="outline" className="mb-6 border-primary/50 text-primary">
               AI-native engineering, from prompt to part
             </Badge>
@@ -79,7 +79,7 @@ export default function LandingPage() {
               manufacturing-ready file when it’s done.
             </p>
             <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-              <Link to="/auth">
+              <Link to="/auth?mode=signup">
                 <Button size="lg" className="gap-2 px-8">
                   Start building free <ArrowRight className="h-4 w-4" />
                 </Button>
@@ -91,7 +91,7 @@ export default function LandingPage() {
           </div>
 
           {/* The tagline as a structure: three stages, the last one in the accent colour (as in the logo) */}
-          <ol className="gradient-card divide-y divide-border/70 overflow-hidden rounded-2xl border border-border">
+          <ol className="reveal gradient-card divide-y divide-border/70 overflow-hidden rounded-2xl border border-border" style={{ '--i': 2 } as React.CSSProperties}>
             {stages.map((s) => (
               <li key={s.name} className="flex gap-4 p-6">
                 <span
@@ -115,8 +115,8 @@ export default function LandingPage() {
           <p className="mt-2 text-muted-foreground">Not a CAD editor. An engineering loop.</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((f) => (
-            <div key={f.title} className="gradient-card rounded-xl border border-border/70 p-6">
+          {features.map((f, i) => (
+            <div key={f.title} className="reveal lift gradient-card rounded-xl border border-border/70 p-6" style={{ '--i': i } as React.CSSProperties}>
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                 <f.icon className="h-5 w-5 text-primary" />
               </div>
@@ -143,10 +143,11 @@ export default function LandingPage() {
           <p className="mt-2 text-muted-foreground">Every plan includes a 7-day free trial. Cancel anytime.</p>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
-          {plans.map((plan) => (
+          {plans.map((plan, i) => (
             <div
               key={plan.name}
-              className={`flex flex-col rounded-xl border bg-card p-6 ${
+              style={{ '--i': i } as React.CSSProperties}
+              className={`reveal lift flex flex-col rounded-xl border bg-card p-6 ${
                 plan.name === 'Pro' ? 'border-primary/60 ring-1 ring-primary/25 glow-accent' : 'border-border/70'
               }`}
             >
@@ -172,7 +173,7 @@ export default function LandingPage() {
                   </li>
                 ))}
               </ul>
-              <Link to="/auth">
+              <Link to="/auth?mode=signup">
                 <Button variant={plan.name === 'Pro' ? 'default' : 'outline'} className="w-full">
                   Get started
                 </Button>
@@ -187,7 +188,7 @@ export default function LandingPage() {
         <div className="mx-auto max-w-2xl px-4 py-20 text-center">
           <h2 className="mb-4 text-3xl font-semibold">Go from prompt to Ansys-ready part.</h2>
           <p className="mb-8 text-muted-foreground">No CAD background required to start.</p>
-          <Link to="/auth">
+          <Link to="/auth?mode=signup">
             <Button size="lg" className="gap-2 px-8">
               Create your account <ArrowRight className="h-4 w-4" />
             </Button>
