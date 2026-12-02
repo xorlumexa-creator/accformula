@@ -114,10 +114,10 @@ export default function GenerateStlDialog({ open, partName, requiredTests = [], 
                 style={{ background: '#0a0a0a' }}
               >
                 <div className="flex items-center gap-2 font-medium text-sm">
-                  <Sparkles className="w-4 h-4 text-primary" /> Make Lumexa do it
+                  <Sparkles className="w-4 h-4 text-primary" /> Make Dynaxor do it
                 </div>
                 <p className="text-xs text-muted-foreground mt-1.5">
-                  Lumexa writes the build123d code itself, runs the FEA, and self-corrects. Takes a few minutes.
+                  Dynaxor writes the build123d code itself, runs the FEA, and self-corrects. Takes a few minutes.
                 </p>
               </button>
 
