@@ -73,6 +73,47 @@ export type Database = {
         }
         Relationships: []
       }
+      feedback: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          message: string
+          page: string | null
+          project_id: string | null
+          rating: number | null
+          user_id: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          id?: string
+          message: string
+          page?: string | null
+          project_id?: string | null
+          rating?: number | null
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          message?: string
+          page?: string | null
+          project_id?: string | null
+          rating?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feedback_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           cad_software: string | null
@@ -87,6 +128,16 @@ export type Database = {
           primary_purpose: string | null
           updated_at: string
           user_id: string
+          account_type: string | null
+          cad_knowledge: string | null
+          email: string | null
+          location_label: string | null
+          location_lat: number | null
+          location_lng: number | null
+          profession: string | null
+          signup_completed_at: string | null
+          team_name: string | null
+          use_reason: string | null
         }
         Insert: {
           cad_software?: string | null
@@ -101,6 +152,16 @@ export type Database = {
           primary_purpose?: string | null
           updated_at?: string
           user_id: string
+          account_type?: string | null
+          cad_knowledge?: string | null
+          email?: string | null
+          location_label?: string | null
+          location_lat?: number | null
+          location_lng?: number | null
+          profession?: string | null
+          signup_completed_at?: string | null
+          team_name?: string | null
+          use_reason?: string | null
         }
         Update: {
           cad_software?: string | null
@@ -115,6 +176,16 @@ export type Database = {
           primary_purpose?: string | null
           updated_at?: string
           user_id?: string
+          account_type?: string | null
+          cad_knowledge?: string | null
+          email?: string | null
+          location_label?: string | null
+          location_lat?: number | null
+          location_lng?: number | null
+          profession?: string | null
+          signup_completed_at?: string | null
+          team_name?: string | null
+          use_reason?: string | null
         }
         Relationships: []
       }
