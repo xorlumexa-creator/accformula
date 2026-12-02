@@ -20,26 +20,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <!-- Apply the saved theme before first paint so there is no light/dark flash.
-         Must use the same storage key as <ThemeProvider storageKey="dynaxor-theme"> in src/App.tsx. -->
-    <script>
-      (function () {
-        var root = document.documentElement;
-        try {
-          var saved = localStorage.getItem('dynaxor-theme') || 'light';
-          var dark = saved === 'dark' ||
-            (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          root.classList.toggle('dark', dark);
-          root.style.colorScheme = dark ? 'dark' : 'light';
-        } catch (e) {
-          /* storage blocked: stay on the default light theme */
-        }
-      })();
-    </script>
-
-    <!-- Google AdSense - replace ca-pub-XXXXXXXXXXXXXXXX with your real Publisher ID once approved -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
-      crossorigin="anonymous"></script>
+    <!-- Applies the saved theme before first paint (no light/dark flash). Same storage key as <ThemeProvider> in src/App.tsx. -->
+    <script src="/theme-init.js"></script>
   </head>
 
   <body>

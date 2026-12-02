@@ -6,3 +6,25 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# ---- Security headers for every page ----
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    # microphone: voice input in the new-project chat; geolocation: the sign-up "Use my location" button
+    Permissions-Policy = "camera=(), microphone=(self), geolocation=(self), payment=(), usb=(), interest-cohort=()"
+    # Enforced now: these directives are safe for this app.
+    Content-Security-Policy = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+    # Watch-only for now (shows warnings in the browser console, blocks nothing). Once the console is quiet after a
+    # few days of normal use, rename this header to Content-Security-Policy to enforce it.
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://v8-wa56.onrender.com https://wiring-and-ic.onrender.com https://api.bigdatacloud.net; frame-src https://wiring-and-ic.onrender.com; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+
+# Hashed asset files never change, so browsers can keep them for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
