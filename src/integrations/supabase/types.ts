@@ -689,6 +689,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      lumexa_mcp_connection: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      lumexa_mcp_disconnect: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       lumexa_get_backend: {
         Args: Record<PropertyKey, never>
         Returns: string
