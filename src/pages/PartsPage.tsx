@@ -236,7 +236,7 @@ export default function PartsPage() {
     // generated silently disappears from view.
     const { data: legacyData } = await supabase.from('project_parts')
       .select('*').eq('project_id', projects[0].id).is('macro_part_id', null).order('sort_order', { ascending: true });
-    if (legacyData?.length) setLegacyParts(legacyData as Part[]);
+    if (legacyData?.length) setLegacyParts(legacyData as unknown as Part[]);
 
     const { data: elecData } = await supabase.from('project_electronics')
       .select('*').eq('project_id', projects[0].id).order('sort_order', { ascending: true });
@@ -262,7 +262,7 @@ export default function PartsPage() {
       const { data, error } = await supabase.from('project_parts')
         .select('*').eq('macro_part_id', macro.id).order('sort_order', { ascending: true });
       if (error) { toast.error('Could not load parts for this assembly.'); return; }
-      setPartsByMacro(prev => ({ ...prev, [macro.id]: (data as Part[]) || [] }));
+      setPartsByMacro(prev => ({ ...prev, [macro.id]: (data as unknown as Part[]) || [] }));
       return;
     }
 
@@ -304,7 +304,7 @@ export default function PartsPage() {
       const { data: inserted, error } = await supabase.from('project_parts').insert(toInsert).select('*');
       if (error) throw error;
 
-      setPartsByMacro(prev => ({ ...prev, [macro.id]: (inserted as Part[]) || [] }));
+      setPartsByMacro(prev => ({ ...prev, [macro.id]: (inserted as unknown as Part[]) || [] }));
       setMacroParts(prev => prev.map(m => m.id === macro.id ? { ...m, status: 'generated' } : m));
       await supabase.from('project_macro_parts').update({ status: 'generated' }).eq('id', macro.id);
     } catch (err) {

@@ -6,6 +6,7 @@ import { useProjects } from '@/hooks/useProjects';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import Logo from '@/components/Logo';
+import ConnectClaudeCard from '@/components/ConnectClaudeCard';
 
 export const PHASES = ['Planning', 'Design', 'Analysis', 'Code', 'Assembly', 'Testing'];
 
@@ -69,6 +70,9 @@ export default function HomePage() {
           <span className="text-xs text-muted-foreground">day streak</span>
         </div>
       </div>
+
+      {/* only while Claude is not connected; it disappears for good once it is */}
+      <ConnectClaudeCard />
 
       {projectsLoading && (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
