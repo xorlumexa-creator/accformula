@@ -1,1 +1,25 @@
 project_id = "ulnoguenrkzwgnvbndzt"
+
+# Which Edge Functions check the caller's Supabase login (JWT) before running.
+# These mirror what is deployed on the project. Without these lines `supabase functions deploy` defaults every function to
+# verify_jwt = true, which would lock out the open functions that the app calls with the public key.
+[functions.chat]
+verify_jwt = false
+
+[functions.design-generator]
+verify_jwt = false
+
+[functions.fea-analysis]
+verify_jwt = false
+
+[functions.gemini-interpret]
+verify_jwt = false
+
+[functions.enrich-electronics]
+verify_jwt = false
+
+[functions.assembly-vision-check]
+verify_jwt = true
+
+[functions.stl-prompt-generator]
+verify_jwt = true
