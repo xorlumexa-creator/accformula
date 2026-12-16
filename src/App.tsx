@@ -20,6 +20,7 @@ import PlanPage from "./pages/PlanPage";
 import FeedbackPage from "./pages/FeedbackPage";
 import PricingPage from "./pages/PricingPage";
 import NotFound from "./pages/NotFound";
+import { browserStorage, peekConnectReq } from "./lib/claudeConnector";
 
 // Heavier pages load on demand; AppLayout shows the animated loading screen while they arrive.
 const UploadPage = lazy(() => import("./pages/UploadPage"));
@@ -33,12 +34,14 @@ const PartsPage = lazy(() => import("./pages/PartsPage"));
 const DesignGuidePage = lazy(() => import("./pages/DesignGuidePage"));
 const CodeSectionPage = lazy(() => import("./pages/CodeSectionPage"));
 const ICWirePage = lazy(() => import("./pages/ICWirePage"));
+const ConnectClaudePage = lazy(() => import("./pages/ConnectClaudePage"));
 
 const queryClient = new QueryClient();
 
 /**
  * Signed out  -> always the landing page (at "/" it IS the landing page; any other link goes to "/").
  * Signed in but email not verified yet -> the verify screen.
+ * Signed in at "/" with a Claude approval waiting (the person had to sign in first) -> straight back to that approval.
  */
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading, signOut } = useAuth();
@@ -47,6 +50,10 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   if (!user) return location.pathname === "/" ? <LandingPage /> : <Navigate to="/" replace />;
   if (!user.email_confirmed_at) {
     return <VerifyEmailScreen email={user.email ?? ""} onBack={signOut} backLabel="Sign out" />;
+  }
+  if (location.pathname === "/") {
+    const waiting = peekConnectReq(browserStorage(), Date.now());
+    if (waiting) return <Navigate to={`/connect-claude?req=${encodeURIComponent(waiting)}`} replace />;
   }
   return <>{children}</>;
 }
@@ -93,6 +100,8 @@ const App = () => (
                 <Suspense fallback={<LoadingScreen message="Loading" />}>
                   <Routes>
                     <Route path="/auth" element={<PublicRoute><AuthPage /></PublicRoute>} />
+                    {/* Claude sends people here to allow a connection; the page handles sign-in itself */}
+                    <Route path="/connect-claude" element={<ConnectClaudePage />} />
 
                     <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
                       {/* always available */}
